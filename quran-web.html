@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <title>Quran Learning Academy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- WhatsApp Icon Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?q=80&w=1600') center/cover fixed;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: -1;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+    }
+
+    nav h2 { color: #00ffd5; }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav li {
+      cursor: pointer;
+      position: relative;
+    }
+
+    nav li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: #00ffd5;
+      transition: 0.3s;
+    }
+
+    nav li:hover::after { width: 100%; }
+
+    .login-btn {
+      background: #00ffd5;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px 30px;
+    }
+
+    .typing {
+      color: #00ffd5;
+      font-size: 18px;
+      margin-top: 10px;
+      border-right: 2px solid #00ffd5;
+      display: inline-block;
+      padding-right: 5px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 20px;
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .card h3 { color: #00ffd5; margin-bottom: 8px; }
+
+    .admin {
+      margin: 30px;
+      padding: 25px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 15px;
+    }
+
+    .admin h2 { color: #00ffd5; margin-bottom: 10px; }
+
+    .admin-box {
+      background: rgba(255,255,255,0.08);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    input, textarea {
+      width: 90%;
+      max-width: 350px;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 20px;
+      background: #00ffd5;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      opacity: 0.7;
+    }
+
+    /* WhatsApp Button with Logo */
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .whatsapp i {
+      font-size: 18px;
+    }
+
+    /* Login Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      color: black;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .close {
+      float: right;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>📖 Quran Academy</h2>
+  <ul>
+    <li>Home</li>
+    <li>Courses</li>
+    <li>Contact</li>
+  </ul>
+  <button class="login-btn" onclick="openModal()">Login</button>
+</nav>
+
+<header>
+  <h1>Learn Quran Online</h1>
+  <div class="typing" id="typing"></div>
+</header>
+
+<div class="container">
+  <div class="card"><h3>Nazra Quran</h3><p>Basic Quran reading course.</p></div>
+  <div class="card"><h3>Tajweed</h3><p>Pronunciation & rules.</p></div>
+  <div class="card"><h3>Hifz</h3><p>Memorization program.</p></div>
+  <div class="card"><h3>Duas</h3><p>Daily life supplications.</p></div>
+</div>
+
+<div class="admin">
+  <h2>Admin Panel</h2>
+  <div class="admin-box">Total Students: 120</div>
+  <div class="admin-box">Active Courses: 6</div>
+</div>
+
+<div class="contact">
+  <h2>Contact Us</h2>
+  <input placeholder="Your Name"><br>
+  <input placeholder="Your Email"><br>
+  <textarea rows="3" placeholder="Message"></textarea><br>
+  <button>Send</button>
+</div>
+
+<footer>© 2026 Quran Learning Academy</footer>
+
+<!-- WhatsApp Button -->
+<a class="whatsapp" href="https://wa.me/923000000000">
+  <i class="fab fa-whatsapp"></i>
+  WhatsApp
+</a>
+
+<!-- Login Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <h3>Login</h3>
+    <input placeholder="Username"><br><br>
+    <input placeholder="Password" type="password"><br><br>
+    <button>Sign In</button>
+  </div>
+</div>
+
+<script>
+  const text = "Start your Quran journey today...";
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      document.getElementById("typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 70);
+    }
+  }
+  type();
+
+  function openModal() {
+    document.getElementById("modal").style.display = "flex";
+  }
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
